@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>XBM Ltd — Building Materials Transport in Kenya</title>
+  <meta name="description" content="XBM Ltd is a Nairobi-based logistics company specializing in building materials transport — cement, sand, aggregates, rebar and bricks — safely and on time across Kenya.">
+  <style>
+    /* ---------- Base / Theme ---------- */
+    :root{
+      --bg:#0b1220;
+      --surface:#0f172a;
+      --surface-2:#0c1530;
+      --text:#e5edf7;
+      --muted:#9fb3d1;
+      --brand:#22d3ee;
+      --brand-2:#38bdf8;
+      --accent:#a78bfa;
+      --stroke:#1e2b4d;
+      --ok:#34d399;
+      --warn:#f59e0b;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--text);background:radial-gradient(1400px 600px at -10% -20%,rgba(56,189,248,.18),transparent 60%),radial-gradient(900px 480px at 120% -20%,rgba(167,139,250,.16),transparent 60%),linear-gradient(180deg,#0b1020,#0e1426 28%,#0b1220 100%);}
+    a{color:var(--brand-2);text-decoration:none}
+    .container{max-width:1120px;margin:0 auto;padding:0 22px}
+    .card{background:rgba(15,23,42,.88);border:1px solid var(--stroke);border-radius:18px;box-shadow:0 12px 30px rgba(3,7,18,.35)}
+    .section{padding:70px 0}
+    h1,h2,h3{margin:0 0 12px}
+    h1{font-size:44px;line-height:1.08}
+    h2{font-size:30px}
+    .muted{color:var(--muted)}
+    .pill{display:inline-block;border:1px solid #2a3a63;background:#0f1b36;color:#d7e9ff;padding:4px 10px;border-radius:999px;font-size:12px;margin:4px 6px 0 0}
+    /* ---------- Nav ---------- */
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.4px}
+    .logo{width:26px;height:26px;border-radius:7px;background:conic-gradient(from 210deg,var(--brand),var(--brand-2),var(--accent));box-shadow:0 0 18px rgba(56,189,248,.35)}
+    .nav a{margin-left:16px;color:#cfe4ff;font-weight:600}
+    /* ---------- Hero ---------- */
+    .hero{position:relative;overflow:hidden;border:1px solid var(--stroke);border-radius:22px;margin-top:10px}
+    .hero::before, .hero::after{
+      content:"";position:absolute;inset:0;pointer-events:none;
+      background:
+        radial-gradient(500px 220px at 10% 10%,rgba(56,189,248,.18),transparent 60%),
+        radial-gradient(600px 260px at 80% -20%,rgba(167,139,250,.16),transparent 70%),
+        url('https://images.unsplash.com/photo-1541976076758-347942db1970?q=80&w=1600&auto=format&fit=crop');
+      background-size:cover;
+      background-position:center;
+      transform:scale(1.04);
+      filter:brightness(.55) saturate(1.1);
+    }
+    .hero::after{background:radial-gradient(900px 450px at -10% -15%,rgba(56,189,248,.25),transparent 60%),radial-gradient(900px 450px at 110% -30%,rgba(167,139,250,.2),transparent 60%);mix-blend-mode:screen}
+    .hero-inner{position:relative;z-index:2;display:grid;grid-template-columns:1.1fr .9fr;gap:28px;padding:60px 26px 66px}
+    .badge{display:inline-block;border:1px solid rgba(255,255,255,.28);color:#d7f3ff;background:rgba(255,255,255,.08);padding:6px 10px;border-radius:999px;font-size:12px;margin-bottom:12px}
+    .lead{color:#cfe0f3;margin-bottom:8px}
+    .kpis{display:flex;gap:16px;flex-wrap:wrap;margin-top:18px}
+    .k{flex:1;min-width:160px;background:rgba(14,22,44,.7);border:1px solid var(--stroke);border-radius:14px;padding:14px 16px}
+    .k .big{font-size:26px;font-weight:800}
+    .cta{display:inline-block;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#021f2c;font-weight:800;border:0;padding:12px 16px;border-radius:12px;margin-top:12px}
+    /* ---------- Grids ---------- */
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+    .split{display:grid;grid-template-columns:1.1fr .9fr;gap:20px}
+    .list{padding-left:18px;margin:10px 0}
+    .list li{margin:6px 0}
+    /* ---------- Timeline ---------- */
+    .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:14px}
+    .step{background:#0f1a33;border:1px solid var(--stroke);border-radius:14px;padding:12px}
+    .step .num{display:inline-block;background:#0b1e38;border:1px solid #22406d;border-radius:999px;font-size:12px;padding:2px 8px;margin-bottom:6px;color:#bfe3ff}
+    /* ---------- Footer ---------- */
+    footer{padding:36px 0;border-top:1px solid var(--stroke);color:#9fb3d1}
+    .small{font-size:13px}
+    /* ---------- Animations ---------- */
+    .fade{opacity:0;transform:translateY(14px);transition:all .7s ease}
+    .fade.show{opacity:1;transform:none}
+    .counter{opacity:.95}
+    /* ---------- Responsive ---------- */
+    @media (max-width:980px){
+      .hero-inner{grid-template-columns:1fr;padding:40px 18px 48px}
+      .grid-3{grid-template-columns:1fr}
+      .grid-2{grid-template-columns:1fr}
+      .split{grid-template-columns:1fr}
+      .steps{grid-template-columns:1fr 1fr}
+      h1{font-size:36px}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- NAV -->
+    <nav class="nav">
+      <div class="brand"><span class="logo"></span> XBM Ltd</div>
+      <div>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#operations">Operations</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero card fade" id="hero">
+      <div class="hero-inner">
+        <div>
+          <span class="badge">Kenya • Building Materials Transport</span>
+          <h1>Delivering the foundation of tomorrow.</h1>
+          <p class="lead">We move cement, sand, aggregates, rebar and bricks to construction sites across Nairobi and nearby towns — safely, transparently and on time.</p>
+          <div class="kpis">
+            <div class="k"><div class="big counter" data-to="95">0</div><div class="muted">On‑time deliveries (last quarter)</div></div>
+            <div class="k"><div class="big counter" data-to="200">0</div><div class="muted">Monthly orders coordinated</div></div>
+            <div class="k"><div class="big counter" data-to="25">0</div><div class="muted">Avg. site efficiency gained (%)</div></div>
+          </div>
+          <a class="cta" href="#contact">Get a quote</a>
+        </div>
+        <div class="card" style="padding:18px;background:rgba(8,14,31,.7)">
+          <h3 style="margin-top:6px">Why builders choose XBM</h3>
+          <p class="muted">Dedicated scheduling, verified handovers, and proactive communication with your PMs keep your build moving.</p>
+          <div>
+            <span class="pill">Route planning</span>
+            <span class="pill">Delivery slot booking</span>
+            <span class="pill">On‑site offloading</span>
+            <span class="pill">Temporary storage</span>
+            <span class="pill">Digital documentation</span>
+            <span class="pill">Safety compliance</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section">
+      <div class="split">
+        <div class="fade">
+          <h2>About XBM Ltd</h2>
+          <p class="muted">XBM Ltd is a Nairobi‑based logistics company dedicated to the timely and reliable transport of building materials for developers, contractors and SME builders. We coordinate daily runs across Nairobi and satellite towns, aligning delivery windows with site schedules, traffic conditions, and HSSE procedures.</p>
+          <div class="grid-2">
+            <div class="card" style="padding:16px">
+              <h3>What we move</h3>
+              <ul class="list">
+                <li>Cement, sand, aggregates</li>
+                <li>Rebar, steel & bricks</li>
+                <li>Other palletized building goods</li>
+              </ul>
+            </div>
+            <div class="card" style="padding:16px">
+              <h3>Where we serve</h3>
+              <ul class="list">
+                <li>Nairobi & environs (Kiambu, Machakos, Kajiado)</li>
+                <li>Project‑based runs to other counties</li>
+                <li>Same‑day options for urgent deliveries</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="card fade" style="padding:18px">
+          <h3>Our promise</h3>
+          <ul class="list">
+            <li>Clear ETAs, verified handovers, photo proof on request</li>
+            <li>Standardized delivery notes + digital archive</li>
+            <li>Transparent pricing and service levels (SLAs)</li>
+          </ul>
+          <div class="steps">
+            <div class="step">
+              <div class="num">01 • Plan</div>
+              Route planning & delivery slot booking
+            </div>
+            <div class="step">
+              <div class="num">02 • Move</div>
+              Safe loading, transit updates, site coordination
+            </div>
+            <div class="step">
+              <div class="num">03 • Handover</div>
+              Verified offloading, sign‑off & photo checklist
+            </div>
+            <div class="step">
+              <div class="num">04 • Archive</div>
+              Filing of both soft and hard copies for audits
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="section">
+      <div class="split">
+        <div class="fade">
+          <h2>Services</h2>
+          <p class="muted">Construction‑focused logistics tailored to Kenyan market needs.</p>
+          <div class="grid-3">
+            <div class="card"><div style="padding:18px">
+              <h3>Building Materials Transport</h3>
+              <ul class="list">
+                <li>Inter‑city & local delivery; same‑day options</li>
+                <li>On‑site offloading and verified handover</li>
+                <li>Palletized or bulk loads</li>
+              </ul>
+            </div></div>
+            <div class="card"><div style="padding:18px">
+              <h3>Project‑based Solutions</h3>
+              <ul class="list">
+                <li>Dedicated delivery plans for large builds</li>
+                <li><strong>Organizing video & tele‑conferences</strong> with client PMs</li>
+                <li>Weekly progress briefs & KPIs</li>
+              </ul>
+            </div></div>
+            <div class="card"><div style="padding:18px">
+              <h3>Storage & Inventory Support</h3>
+              <ul class="list">
+                <li>Short‑term storage near project sites</li>
+                <li><strong>Filing of both soft and hard copies</strong> of delivery notes</li>
+                <li>Digital archives for audits & compliance</li>
+              </ul>
+            </div></div>
+          </div>
+        </div>
+        <div class="card fade" style="padding:18px">
+          <h3>Recent impact</h3>
+          <ul class="list">
+            <li>Daily materials runs for a housing project cut idle time by <strong>25%</strong>.</li>
+            <li>Standardized delivery notes + photo checklist reduced retrieval time by <strong>30%</strong>.</li>
+            <li>Peak‑hour route optimization dropped ETA variance from 22 to <strong>9 minutes</strong>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- OPERATIONS -->
+    <section id="operations" class="section">
+      <h2>Operations Coordination</h2>
+      <p class="muted">Clear scheduling, documented workflows, and constant updates.</p>
+      <div class="grid-2">
+        <div class="card fade" style="padding:18px">
+          <h3>Scheduling & Meetings</h3>
+          <ul class="list">
+            <li><strong>Entering meetings in the Director's calendar</strong> and team rosters</li>
+            <li><strong>Booking meeting rooms</strong> & delivery slots with site managers</li>
+            <li><strong>Typing mission reports and briefing notes</strong> for weekly reviews</li>
+            <li><strong>Organizing video & tele‑conferences</strong> for multi‑party coordination</li>
+          </ul>
+        </div>
+        <div class="card fade" style="padding:18px">
+          <h3>Documentation & Tools</h3>
+          <ul class="list">
+            <li>Usage of office machinery (printing, scanning, photocopying)</li>
+            <li>Cloud folders + physical binders with standardized labels</li>
+            <li>Customer relations: recording calls & messages for timely follow‑up</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="section">
+      <h2>What clients say</h2>
+      <div class="grid-3">
+        <div class="card fade" style="padding:16px;border-left:3px solid var(--brand-2)">“Reliable deliveries and great communication with our site engineer. XBM helped us keep the schedule tight.” — <strong>Residential Contractor, Nairobi</strong></div>
+        <div class="card fade" style="padding:16px;border-left:3px solid var(--brand-2)">“Their delivery photo checklist made our audits painless. We could fetch any note in seconds.” — <strong>Procurement Lead</strong></div>
+        <div class="card fade" style="padding:16px;border-left:3px solid var(--brand-2)">“Even during peak traffic we got accurate ETAs and verified handovers.” — <strong>Project Manager</strong></div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section">
+      <div class="grid-2">
+        <div class="card fade" style="padding:18px">
+          <h2>Get a quote</h2>
+          <p class="muted">Tell us your site location, material type, tonnage, and preferred delivery window.</p>
+          <p><strong>Email:</strong> <a href="mailto:1755087259@qq.com">1755087259@qq.com</a><br>
+             <strong>Phone:</strong> <a href="tel:+254704182062">+254 704 182 062</a><br>
+             <strong>Address:</strong> Nairobi, Kenya</p>
+          <a class="cta" href="mailto:1755087259@qq.com">Email us</a>
+        </div>
+        <div class="card fade" style="padding:18px">
+          <h2>Business hours</h2>
+          <ul class="list">
+            <li>Mon–Fri: 08:00 – 18:00</li>
+            <li>Sat: 09:00 – 16:00</li>
+            <li>Sun & Public Holidays: On call</li>
+          </ul>
+          <p class="small muted">© <span id="y"></span> XBM Ltd. All rights reserved.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="small">
+      Built to showcase company credentials in internship applications. Content may be adapted to reflect actual operations and contacts.
+    </footer>
+  </div>
+
+  <script>
+    // Intersection Observer for fade-in
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('show'); io.unobserve(e.target);} });
+    },{threshold:.12});
+    document.querySelectorAll('.fade').forEach(el=>io.observe(el));
+
+    // Simple counters for KPIs
+    function countTo(el, to, dur=900){
+      const start = performance.now();
+      const from = 0;
+      const isPercent = el.getAttribute('data-to')==='95' ? true:false;
+      const step=(now)=>{
+        const p=Math.min((now-start)/dur,1);
+        const v=Math.floor(from + (to-from)*p);
+        el.textContent = isPercent && v===to ? v : v;
+        if(p<1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }
+    document.querySelectorAll('.counter').forEach(el=>countTo(el, parseInt(el.dataset.to,10)));
+    document.getElementById('y').textContent=new Date().getFullYear();
+  </script>
+</body>
+</html>
